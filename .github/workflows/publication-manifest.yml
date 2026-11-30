@@ -40,7 +40,7 @@ jobs:
         uses: arenadata/adrm-checks/actions/sandbox@2342bc825d74fa179f9f0e894d838d57258e8dd6
         with:
           tool: maven
-          deploy-plugin-major: '3'   # pom.xml pins maven-deploy-plugin 3.0.0-M1
+          deploy-plugin-major: '3'   # pom.xml pins maven-deploy-plugin 3.1.1
       - name: Run the publisher exactly as publish.yml does
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -82,7 +82,7 @@ jobs:
           name: publication-manifest
           path: .readiness
       - name: Open a pull request when the module/file set changed
-        uses: peter-evans/create-pull-request@22a9089034f40e5a961c8808d113e2c98fb63676 # v7
+        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
         with:
           # Commit only the manifest
           add-paths: .readiness/publication.yaml

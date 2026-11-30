@@ -10,11 +10,11 @@
 
     <groupId>io.trino.hadoop</groupId>
     <artifactId>hadoop-apache</artifactId>
-    <version>3.4.3-1</version>
+    <version>3.4.3.2-4.6.0-0</version>
 
     <name>hadoop-apache</name>
     <description>Shaded version of Apache Hadoop for Trino</description>
-    <url>https://github.com/trinodb/trino-hadoop-apache</url>
+    <url>https://github.com/arenadata/trino-hadoop-apache</url>
 
     <inceptionYear>2013</inceptionYear>
 
@@ -34,23 +34,25 @@
     </developers>
 
     <scm>
-        <connection>scm:git:git://github.com/trinodb/trino-hadoop-apache.git</connection>
-        <developerConnection>scm:git:git://github.com/trinodb/trino-hadoop-apache.git</developerConnection>
-        <url>https://github.com/trinodb/trino-hadoop-apache</url>
-        <tag>3.4.3-1</tag>
+        <connection>scm:git:git://github.com/arenadata/trino-hadoop-apache.git</connection>
+        <developerConnection>scm:git:git://github.com/arenadata/trino-hadoop-apache.git</developerConnection>
+        <url>https://github.com/arenadata/trino-hadoop-apache</url>
+        <tag>HEAD</tag>
     </scm>
+
+    <repositories>
+        <repository>
+            <id>arenadata</id>
+            <url>https://maven.pkg.github.com/arenadata/*</url>
+        </repository>
+    </repositories>
 
     <distributionManagement>
         <repository>
-            <id>sonatype-central-portal</id>
-            <name>Sonatype Central Portal</name>
-            <url>njord:template:release-sca</url>
+            <id>arenadata</id>
+            <name>GitHub Packages</name>
+            <url>https://maven.pkg.github.com/arenadata/trino-hadoop-apache</url>
         </repository>
-        <snapshotRepository>
-            <id>sonatype-central-portal</id>
-            <name>Sonatype Central Portal</name>
-            <url>https://central.sonatype.com/repository/maven-snapshots/</url>
-        </snapshotRepository>
     </distributionManagement>
 
     <properties>
@@ -58,7 +60,7 @@
         <project.build.targetJdk>21</project.build.targetJdk>
         <shadeBase>io.trino.hadoop.\$internal</shadeBase>
         <dep.slf4j.version>1.7.36</dep.slf4j.version>
-        <dep.hadoop.version>3.4.3</dep.hadoop.version>
+        <dep.hadoop.version>3.4.3.2-4.4.0-1</dep.hadoop.version>
         <dep.plugin.njord.version>0.9.10</dep.plugin.njord.version>
     </properties>
 
@@ -326,9 +328,21 @@
         </dependency>
 
         <dependency>
+            <groupId>org.apache.hadoop</groupId>
+            <artifactId>hadoop-aws</artifactId>
+            <version>${dep.hadoop.version}</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.wildfly.openssl</groupId>
+                    <artifactId>wildfly-openssl</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+
+        <dependency>
             <groupId>com.google.guava</groupId>
             <artifactId>guava</artifactId>
-            <version>33.1.0-jre</version>
+            <version>33.5.0-jre</version>
             <exclusions>
                 <exclusion>
                     <groupId>com.google.guava</groupId>
@@ -337,6 +351,10 @@
                 <exclusion>
                     <groupId>com.google.code.findbugs</groupId>
                     <artifactId>jsr305</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>org.jspecify</groupId>
+                    <artifactId>jspecify</artifactId>
                 </exclusion>
             </exclusions>
         </dependency>
@@ -568,6 +586,14 @@
                                     <pattern>org.slf4j</pattern>
                                     <shadedPattern>${shadeBase}.org.slf4j</shadedPattern>
                                 </relocation>
+                                <relocation>
+                                    <pattern>software.amazon</pattern>
+                                    <shadedPattern>${shadeBase}.software.amazon</shadedPattern>
+                                </relocation>
+                                <relocation>
+                                    <pattern>org.reactivestreams</pattern>
+                                    <shadedPattern>${shadeBase}.org.reactivestreams</shadedPattern>
+                                </relocation>
                             </relocations>
                             <filters>
                                 <filter>
@@ -601,6 +627,57 @@
                                     <includes>
                                         <include>hdfs-default.xml</include>
                                     </includes>
+                                </filter>
+                                <filter>
+                                    <artifact>software.amazon.awssdk:bundle</artifact>
+                                    <includes>
+                                        <include>META-INF/services/**</include>
+                                        <include>org/reactivestreams/**</include>
+                                        <include>software/amazon/eventstream/**</include>
+                                        <include>software/amazon/awssdk/annotations/**</include>
+                                        <include>software/amazon/awssdk/arns/**</include>
+                                        <include>software/amazon/awssdk/auth/**</include>
+                                        <include>software/amazon/awssdk/awscore/**</include>
+                                        <include>software/amazon/awssdk/checksums/**</include>
+                                        <include>software/amazon/awssdk/core/**</include>
+                                        <include>software/amazon/awssdk/crtcore/**</include>
+                                        <include>software/amazon/awssdk/endpoints/**</include>
+                                        <include>software/amazon/awssdk/enhanced/**</include>
+                                        <include>software/amazon/awssdk/eventnotifications/**</include>
+                                        <include>software/amazon/awssdk/http/**</include>
+                                        <include>software/amazon/awssdk/identity/**</include>
+                                        <include>software/amazon/awssdk/imds/**</include>
+                                        <include>software/amazon/awssdk/internal/**</include>
+                                        <include>software/amazon/awssdk/metrics/**</include>
+                                        <include>software/amazon/awssdk/policybuilder/**</include>
+                                        <include>software/amazon/awssdk/profiles/**</include>
+                                        <include>software/amazon/awssdk/protocols/**</include>
+                                        <include>software/amazon/awssdk/regions/**</include>
+                                        <include>software/amazon/awssdk/retries/**</include>
+                                        <include>software/amazon/awssdk/s3accessgrants/**</include>
+                                        <include>software/amazon/awssdk/services/kms/**</include>
+                                        <include>software/amazon/awssdk/services/s3/**</include>
+                                        <include>software/amazon/awssdk/services/sts/**</include>
+                                        <include>software/amazon/awssdk/thirdparty/**</include>
+                                        <include>software/amazon/awssdk/transfer/**</include>
+                                        <include>software/amazon/awssdk/utils/**</include>
+                                        <include>software/amazon/awssdk/utilslite/**</include>
+                                    </includes>
+                                    <excludes>
+                                        <!-- lists unrelocated class names; the relocated SDK would fail to load them -->
+                                        <exclude>software/amazon/awssdk/services/s3/execution.interceptors</exclude>
+                                        <!-- registers the unrelocated Netty BlockHound integration -->
+                                        <exclude>META-INF/services/reactor.blockhound.integration.BlockHoundIntegration</exclude>
+                                    </excludes>
+                                </filter>
+                                <filter>
+                                    <artifact>software.amazon.s3.analyticsaccelerator:analyticsaccelerator-s3</artifact>
+                                    <excludes>
+                                        <exclude>parquet.thrift</exclude>
+                                        <!-- describe the original, unrelocated packages -->
+                                        <exclude>META-INF/jandex.idx</exclude>
+                                        <exclude>META-INF/versions/9/module-info.class</exclude>
+                                    </excludes>
                                 </filter>
                             </filters>
                         </configuration>

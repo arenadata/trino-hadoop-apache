@@ -10,7 +10,7 @@
 
     <groupId>io.trino.hadoop</groupId>
     <artifactId>hadoop-apache</artifactId>
-    <version>3.4.3.2-4.5.0-2</version>
+    <version>3.4.3.2-4.5.0-3</version>
 
     <name>hadoop-apache</name>
     <description>Shaded version of Apache Hadoop for Trino</description>
@@ -42,7 +42,7 @@
         <project.build.targetJdk>21</project.build.targetJdk>
         <shadeBase>io.trino.hadoop.internal</shadeBase>
         <dep.slf4j.version>1.7.36</dep.slf4j.version>
-        <dep.hadoop.version>3.4.3.3-4.5.0-1</dep.hadoop.version>
+        <dep.hadoop.version>3.4.3.3-4.5.0-2</dep.hadoop.version>
     </properties>
 
     <dependencyManagement>
@@ -690,6 +690,7 @@
                                     </includes>
                                     <excludes>
                                         <exclude>software/amazon/awssdk/services/s3/execution.interceptors</exclude>
+                                        <exclude>META-INF/services/software.amazon.awssdk.core.warmup.SdkWarmUpProvider</exclude>
                                     </excludes>
                                 </filter>
                                 <filter>

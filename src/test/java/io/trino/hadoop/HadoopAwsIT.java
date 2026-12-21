@@ -32,7 +32,7 @@ import static org.testng.Assert.fail;
  */
 public class HadoopAwsIT
 {
-    private static final String SHADED_PREFIX = "io.trino.hadoop.$internal.";
+    private static final String SHADED_PREFIX = "io.trino.hadoop.internal.";
 
     /**
      * Builds the S3 client of an S3A file system over TLS without any network access.
